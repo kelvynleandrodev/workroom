@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sala de trabalho</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+
+        .divisor {
+  width: 1px;
+  height: 20px;
+  background: #ccc;
+}
+
+button {
+  padding: 0.6rem 1.5rem;
+  background: #000;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+  /* Geral */
+  body {
+    margin: 0;
+    padding: 2rem;
+    font-family: sans-serif;
+  }
+
+  /* Nav na horizontal */
+  nav {
+    position: fixed;  /* fica presa no topo */
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    background-color: black;
+    justify-content: space-between; /* empurra ícones pro lado direito */
+    min-height: 60px; /* altura mínima para o nav */
+  }
+
+  ul.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+    padding: 0;
+    margin: 0;
+  }
+
+  ul.nav-links a {
+    text-decoration: none;
+    color: #fff;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  /* Ícones sociais */
+  .social-icons {
+    display: flex;
+    gap: 0.8rem;
+    font-size: 1.1rem;
+    color: #fff;
+  }
+
+  /* Formulário */
+  form {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+
+  input {
+    padding: 0.6rem 1rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 0.9rem;
+  }
+  /* ── HERO ── */
+.hero {
+    min-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 4rem 6rem;
+    max-width: 700px;
+}
+
+.hero h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.02em;
+}
+
+.hero p {
+    font-size: 1.1rem;
+    color: #555;
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+    max-width: 500px;
+}
+.btn-saibamais {
+    display: inline-block;
+    background: #000;
+    color: #fff;
+    text-decoration: none;
+    padding: 0.9rem 2.5rem;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-radius: 4px;
+    transition: background 0.2s;
+    width: fit-content;
+}
+
+.btn-saibamais:hover {
+    background: #333;
+}
+
+/* ── MOTIVO ── */
+.motivo {
+    padding: 5rem 6rem;
+    border-top: 1px solid #eee;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.motivo h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    letter-spacing: -0.02em;
+}
+
+.motivo p {
+    color: #555;
+    line-height: 1.9;
+    font-size: 1rem;
+}
+
+/* ── NÚMEROS ── */
+.numeros {
+    padding: 5rem 6rem;
+    border-top: 1px solid #eee;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    text-align: center;
+}
+
+.numero-item h3 {
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+}
+
+.numero-item p {
+    color: #888;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+</style>
+
+</head>
+
+<body>
+    <nav>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="tarefas.html">Tarefas</a></li>
+            <li><a href="musicas.html">Músicas</a></li>
+            <li><a href="sobre.html">Sobre</a></li>
+            <li><a href="contato.html">Contato</a></li>
+        </ul>
+
+    <div class="divisor"></div>
+
+    <div class="social-icons">
+
+    
+        
+    <i class="fab fa-instagram"></i>   <!-- Instagram -->
+    <i class="fab fa-facebook"></i>    <!-- Facebook -->
+    <i class="fab fa-twitter"></i>     <!-- Twitter -->
+    <i class="fab fa-linkedin"></i>    <!-- LinkedIn -->
+    <i class="fab fa-github"></i>      <!-- GitHub -->
+    <i class="fab fa-youtube"></i>     <!-- YouTube -->
+    <i class="fab fa-pinterest"></i>   <!-- Pinterest -->
+    <i class="fab fa-reddit"></i>      <!-- Reddit -->
+    <i class="fab fa-tiktok"></i>      <!-- TikTok -->
+    <i class="fab fa-snapchat"></i>    <!-- Snapchat -->
+
+    </div>
+
+    </nav>
+     <h1>Bem vindo a Workroom</h1>
+    <p>Sai da loucura rotineira e centralize sua atenção no que realmente importa.</p>
+    <ul>
+        <li>Organize suas tarefas e projetos em um só lugar.</li>
+        <li>Ouça um lo-fi ou um rock relaxante</li>
+        <li>Aumente sua produtividade e alcance seus objetivos.</li>
+    </ul>
+
+    <form>
+        <input type="email" placeholder="Digite seu email para receber novidades">
+        <input type="text" placeholder="Digite seu nome para receber novidades">
+        <button type="submit">Enviar</button>
+    </form>
+
+    <section class="motivo">
+    <div>
+        <h2>Por que o Workroom existe?</h2>
+        <p>A rotina moderna é cheia de abas abertas, notificações e ferramentas espalhadas. O Workroom centraliza tudo em um só lugar para que você possa trabalhar com mais clareza e menos esforço.</p>
+    </div>
+</section>
+
+<section class="numeros">
+    <div class="numero-item">
+        <h3>01</h3>
+        <p>Lugar pra tudo</p>
+    </div>
+    <div class="numero-item">
+        <h3>∞</h3>
+        <p>Tarefas organizadas</p>
+    </div>
+    <div class="numero-item">
+        <h3>0</h3>
+        <p>Distrações</p>
+    </div>
+</section>
+
+<a href="sobre.html" class="btn-saibamais">Saber mais →</a>
+    
+</body>
+
+</html>
