@@ -59,6 +59,8 @@
             <a href="tarefas.html" class="btn-saibamais">Começar agora →</a>
         </section>
 
+        <aside class="anuncio" data-anuncio="home" aria-label="Publicidade"></aside>
+
         <section class="motivo">
             <div>
                 <h2>Por que o Workroom existe?</h2>
@@ -104,6 +106,14 @@
             </div>
         </section>
 
+        <section class="apoio" data-apoio hidden aria-labelledby="titulo-apoio">
+            <div>
+                <h2 id="titulo-apoio">Curtiu a Workroom?</h2>
+                <p>Ela é gratuita e sem cadastro. Se ela te ajuda a focar, considere apoiar com qualquer valor.</p>
+            </div>
+            <div class="apoio-acoes"></div>
+        </section>
+
         <section class="cta-final">
             <h2>Pronto para trabalhar com mais foco?</h2>
             <div class="botoes">
@@ -115,6 +125,11 @@
 
     <footer>
         <span>&copy; <span data-ano>2026</span> Workroom. Feito para quem quer foco.</span>
+        <div class="footer-links">
+            <a href="anuncie.html">Anuncie</a>
+            <a href="privacidade.html">Privacidade</a>
+            <a href="#" data-rever-cookies>Cookies</a>
+        </div>
         <div class="social-icons">
             <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
             <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
@@ -124,7 +139,9 @@
         </div>
     </footer>
 
+    <script src="js/config.js"></script>
     <script src="js/main.js"></script>
+    <script src="js/anuncios.js"></script>
 </body>
 
 </html>
