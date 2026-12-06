@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Fale com a equipe da Workroom: dúvidas, sugestões e parcerias.">
+    <title>Contato — Workroom</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22black%22/><text x=%2250%22 y=%2270%22 font-size=%2260%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22sans-serif%22 font-weight=%22800%22>W</text></svg>">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <nav aria-label="Principal">
+        <a href="index.html" class="logo">Workroom</a>
+
+        <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <ul class="nav-links" id="menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="tarefas.html">Tarefas</a></li>
+            <li><a href="musicas.html">Músicas</a></li>
+            <li><a href="sobre.html">Sobre</a></li>
+            <li><a href="contato.html">Contato</a></li>
+        </ul>
+
+        <div class="divisor"></div>
+
+        <div class="social-icons">
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+            <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+        </div>
+    </nav>
+
+    <main>
+        <header class="cabecalho-pagina">
+            <h1>Fale com a gente</h1>
+            <p>Tem uma dúvida, sugestão ou encontrou algum problema? Mande uma mensagem.</p>
+        </header>
+
+        <div class="contato-layout">
+            <form id="form-contato" class="form-contato" novalidate>
+                <div class="campo">
+                    <label for="contato-nome">Nome</label>
+                    <input id="contato-nome" name="nome" type="text" autocomplete="name" required>
+                    <span class="erro-campo" id="erro-nome"></span>
+                </div>
+                <div class="campo">
+                    <label for="contato-email">E-mail</label>
+                    <input id="contato-email" name="email" type="email" autocomplete="email" required>
+                    <span class="erro-campo" id="erro-email"></span>
+                </div>
+                <div class="campo">
+                    <label for="contato-assunto">Assunto</label>
+                    <select id="contato-assunto" name="assunto" required>
+                        <option value="">Selecione...</option>
+                        <option>Dúvida</option>
+                        <option>Sugestão</option>
+                        <option>Reportar um problema</option>
+                        <option>Parcerias</option>
+                        <option>Outro</option>
+                    </select>
+                    <span class="erro-campo" id="erro-assunto"></span>
+                </div>
+                <div class="campo">
+                    <label for="contato-mensagem">Mensagem</label>
+                    <textarea id="contato-mensagem" name="mensagem" maxlength="2000" required></textarea>
+                    <span class="erro-campo" id="erro-mensagem"></span>
+                </div>
+                <button type="submit"><i class="fas fa-paper-plane"></i> Enviar mensagem</button>
+                <p class="msg-form" id="msg-contato" role="status" aria-live="polite"></p>
+            </form>
+
+            <aside>
+                <ul class="info-contato">
+                    <li>
+                        <i class="fas fa-envelope" aria-hidden="true"></i>
+                        <div>
+                            <strong>E-mail</strong>
+                            <span>contato@workroom.com.br</span>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-clock" aria-hidden="true"></i>
+                        <div>
+                            <strong>Tempo de resposta</strong>
+                            <span>Normalmente em até 2 dias úteis.</span>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-location-dot" aria-hidden="true"></i>
+                        <div>
+                            <strong>Onde estamos</strong>
+                            <span>100% remoto, Brasil.</span>
+                        </div>
+                    </li>
+                </ul>
+
+                <div class="faq">
+                    <h2 class="sr-only">Perguntas frequentes</h2>
+                    <details>
+                        <summary>Preciso criar uma conta?</summary>
+                        <p>Não. Tudo funciona direto no navegador, sem cadastro.</p>
+                    </details>
+                    <details>
+                        <summary>Onde ficam minhas tarefas?</summary>
+                        <p>No armazenamento local do seu navegador. Se você limpar os dados do site ou trocar de dispositivo, elas não vão junto.</p>
+                    </details>
+                    <details>
+                        <summary>A Workroom é gratuita?</summary>
+                        <p>Sim, e vai continuar sendo.</p>
+                    </details>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <footer>
+        <span>&copy; <span data-ano>2026</span> Workroom. Feito para quem quer foco.</span>
+        <div class="social-icons">
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+            <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/contato.js"></script>
+</body>
+
+</html>

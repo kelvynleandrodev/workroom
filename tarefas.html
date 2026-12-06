@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Organize suas tarefas por projeto e trabalhe em blocos de foco com o timer Pomodoro.">
+    <title>Tarefas — Workroom</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22black%22/><text x=%2250%22 y=%2270%22 font-size=%2260%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22sans-serif%22 font-weight=%22800%22>W</text></svg>">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <nav aria-label="Principal">
+        <a href="index.html" class="logo">Workroom</a>
+
+        <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <ul class="nav-links" id="menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="tarefas.html">Tarefas</a></li>
+            <li><a href="musicas.html">Músicas</a></li>
+            <li><a href="sobre.html">Sobre</a></li>
+            <li><a href="contato.html">Contato</a></li>
+        </ul>
+
+        <div class="divisor"></div>
+
+        <div class="social-icons">
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+            <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+        </div>
+    </nav>
+
+    <main>
+        <header class="cabecalho-pagina">
+            <h1>Suas tarefas</h1>
+            <p>Anote tudo, separe por projeto e foque em uma coisa de cada vez. Suas tarefas ficam salvas neste navegador.</p>
+        </header>
+
+        <div class="tarefas-layout">
+            <section class="painel" aria-labelledby="titulo-lista">
+                <h2 id="titulo-lista">Lista de tarefas</h2>
+
+                <div class="barra-progresso" role="progressbar" aria-label="Progresso das tarefas" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                    <span id="progresso"></span>
+                </div>
+
+                <form id="form-tarefa" class="form-tarefa" autocomplete="off">
+                    <label class="sr-only" for="nova-tarefa">Nova tarefa</label>
+                    <input id="nova-tarefa" type="text" placeholder="O que você precisa fazer?" maxlength="200" required>
+                    <label class="sr-only" for="projeto-tarefa">Projeto</label>
+                    <input id="projeto-tarefa" type="text" placeholder="Projeto (opcional)" maxlength="40" list="lista-projetos">
+                    <datalist id="lista-projetos"></datalist>
+                    <button type="submit"><i class="fas fa-plus"></i> Adicionar</button>
+                </form>
+
+                <div class="filtros" role="group" aria-label="Filtrar tarefas">
+                    <button type="button" class="btn-secundario ativo" data-filtro="todas">Todas</button>
+                    <button type="button" class="btn-secundario" data-filtro="pendentes">Pendentes</button>
+                    <button type="button" class="btn-secundario" data-filtro="concluidas">Concluídas</button>
+                </div>
+                <div class="filtros" id="filtros-projeto" role="group" aria-label="Filtrar por projeto"></div>
+
+                <ul id="lista-tarefas" class="lista-tarefas"></ul>
+                <p id="vazio" class="vazio" hidden>Nenhuma tarefa por aqui. Que tal adicionar a primeira?</p>
+
+                <div class="rodape-lista">
+                    <span id="contador">0 tarefas pendentes</span>
+                    <button type="button" id="limpar-concluidas" class="link-btn">Limpar concluídas</button>
+                </div>
+            </section>
+
+            <aside class="painel pomodoro" aria-labelledby="titulo-pomodoro">
+                <h2 id="titulo-pomodoro">Pomodoro</h2>
+                <div class="modos" role="group" aria-label="Modo do timer">
+                    <button type="button" class="btn-secundario ativo" data-modo="foco">Foco · 25</button>
+                    <button type="button" class="btn-secundario" data-modo="curta">Pausa · 5</button>
+                    <button type="button" class="btn-secundario" data-modo="longa">Pausa · 15</button>
+                </div>
+                <p class="relogio" id="relogio" aria-live="off">25:00</p>
+                <div class="controles">
+                    <button type="button" id="btn-iniciar"><i class="fas fa-play"></i> Iniciar</button>
+                    <button type="button" id="btn-resetar" class="btn-secundario" aria-label="Reiniciar timer"><i class="fas fa-rotate-left"></i></button>
+                </div>
+                <p class="ciclos" id="ciclos">0 ciclos de foco hoje</p>
+                <p class="sr-only" id="aviso-timer" role="status" aria-live="polite"></p>
+            </aside>
+        </div>
+    </main>
+
+    <footer>
+        <span>&copy; <span data-ano>2026</span> Workroom. Feito para quem quer foco.</span>
+        <div class="social-icons">
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+            <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/tarefas.js"></script>
+</body>
+
+</html>
