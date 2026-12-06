@@ -3,180 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sala de trabalho</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-
-    <style>
-
-        .divisor {
-  width: 1px;
-  height: 20px;
-  background: #ccc;
-}
-
-button {
-  padding: 0.6rem 1.5rem;
-  background: #000;
-  color: #fff;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-}
-
-  /* Geral */
-  body {
-    margin: 0;
-    padding: 2rem;
-    font-family: sans-serif;
-  }
-
-  /* Nav na horizontal */
-  nav {
-    position: fixed;  /* fica presa no topo */
-    top: 0;
-    left: 0;
-    right: 0;
-    padding: 2rem;
-    display: flex;
-    align-items:flex-start;
-    gap: 2rem;
-    background-color: black;
-    justify-content: flex-start; /* alinha à esquerda */
-
-  }
-
-  ul.nav-links {
-    list-style: none;
-    display: flex;
-    gap: 2rem;
-    padding: 0;
-    margin: 0;
-  }
-
-  ul.nav-links a {
-    text-decoration: none;
-    color: #fff;
-    font-size: 0.85rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-  }
-
-  /* Ícones sociais */
-  .social-icons {
-    display: flex;
-    gap: 0.8rem;
-    font-size: 1.1rem;
-    color: #fff;
-  }
-
-  /* Formulário */
-  form {
-    display: flex;
-    gap: 1rem;
-    margin-top: 1rem;
-  }
-
-  input {
-    padding: 0.6rem 1rem;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    font-size: 0.9rem;
-  }
-  /* ── HERO ── */
-.hero {
-    min-height: 90vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 4rem 6rem;
-    max-width: 700px;
-}
-
-.hero h1 {
-    font-size: 3.5rem;
-    font-weight: 800;
-    line-height: 1.1;
-    margin-bottom: 1.5rem;
-    letter-spacing: -0.02em;
-}
-
-.hero p {
-    font-size: 1.1rem;
-    color: #555;
-    line-height: 1.8;
-    margin-bottom: 2.5rem;
-    max-width: 500px;
-}
-.btn-saibamais {
-    display: inline-block;
-    background: #000;
-    color: #fff;
-    text-decoration: none;
-    padding: 0.9rem 2.5rem;
-    font-size: 0.85rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    border-radius: 4px;
-    transition: background 0.2s;
-    width: fit-content;
-}
-
-.btn-saibamais:hover {
-    background: #333;
-}
-
-/* ── MOTIVO ── */
-.motivo {
-    padding: 5rem 6rem;
-    border-top: 1px solid #eee;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4rem;
-    align-items: center;
-}
-
-.motivo h2 {
-    font-size: 2rem;
-    font-weight: 700;
-    margin-bottom: 1rem;
-    letter-spacing: -0.02em;
-}
-
-.motivo p {
-    color: #555;
-    line-height: 1.9;
-    font-size: 1rem;
-}
-
-/* ── NÚMEROS ── */
-.numeros {
-    padding: 5rem 6rem;
-    border-top: 1px solid #eee;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2rem;
-    text-align: center;
-}
-
-.numero-item h3 {
-    font-size: 3rem;
-    font-weight: 800;
-    margin-bottom: 0.5rem;
-}
-
-.numero-item p {
-    color: #888;
-    font-size: 0.85rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-}
-</style>
-
+    <meta name="description" content="Workroom: organize suas tarefas, ouça músicas para focar e centralize sua atenção no que realmente importa.">
+    <title>Workroom — Sala de trabalho</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22black%22/><text x=%2250%22 y=%2270%22 font-size=%2260%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22sans-serif%22 font-weight=%22800%22>W</text></svg>">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
-    <nav>
-        <ul class="nav-links">
+    <nav aria-label="Principal">
+        <a href="index.html" class="logo">Workroom</a>
+
+        <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <ul class="nav-links" id="menu">
             <li><a href="index.html">Home</a></li>
             <li><a href="tarefas.html">Tarefas</a></li>
             <li><a href="musicas.html">Músicas</a></li>
@@ -184,64 +26,105 @@ button {
             <li><a href="contato.html">Contato</a></li>
         </ul>
 
-    <div class="divisor"></div>
+        <div class="divisor"></div>
 
-    <div class="social-icons">
-
-    
-        
-    <i class="fab fa-instagram"></i>   <!-- Instagram -->
-    <i class="fab fa-facebook"></i>    <!-- Facebook -->
-    <i class="fab fa-twitter"></i>     <!-- Twitter -->
-    <i class="fab fa-linkedin"></i>    <!-- LinkedIn -->
-    <i class="fab fa-github"></i>      <!-- GitHub -->
-    <i class="fab fa-youtube"></i>     <!-- YouTube -->
-    <i class="fab fa-pinterest"></i>   <!-- Pinterest -->
-    <i class="fab fa-reddit"></i>      <!-- Reddit -->
-    <i class="fab fa-tiktok"></i>      <!-- TikTok -->
-    <i class="fab fa-snapchat"></i>    <!-- Snapchat -->
-
-    </div>
-
+        <div class="social-icons">
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+            <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+        </div>
     </nav>
-     <h1>Bem vindo a Workroom</h1>
-    <p>Sai da loucura rotineira e centralize sua atenção no que realmente importa.</p>
-    <ul>
-        <li>Organize suas tarefas e projetos em um só lugar.</li>
-        <li>Ouça um lo-fi ou um rock relaxante</li>
-        <li>Aumente sua produtividade e alcance seus objetivos.</li>
-    </ul>
 
-    <form>
-        <input type="email" placeholder="Digite seu email para receber novidades">
-        <input type="text" placeholder="Digite seu nome para receber novidades">
-        <button type="submit">Enviar</button>
-    </form>
+    <main>
+        <section class="hero">
+            <h1>Bem-vindo à Workroom</h1>
+            <p>Saia da loucura rotineira e centralize sua atenção no que realmente importa.</p>
+            <ul>
+                <li><i class="fas fa-list-check"></i> Organize suas tarefas e projetos em um só lugar.</li>
+                <li><i class="fas fa-headphones"></i> Ouça um lo-fi ou um rock relaxante.</li>
+                <li><i class="fas fa-chart-line"></i> Aumente sua produtividade e alcance seus objetivos.</li>
+            </ul>
 
-    <section class="motivo">
-    <div>
-        <h2>Por que o Workroom existe?</h2>
-        <p>A rotina moderna é cheia de abas abertas, notificações e ferramentas espalhadas. O Workroom centraliza tudo em um só lugar para que você possa trabalhar com mais clareza e menos esforço.</p>
-    </div>
-</section>
+            <form id="form-novidades" novalidate>
+                <label class="sr-only" for="novidades-nome">Nome</label>
+                <input id="novidades-nome" name="nome" type="text" placeholder="Digite seu nome" autocomplete="name" required>
+                <label class="sr-only" for="novidades-email">E-mail</label>
+                <input id="novidades-email" name="email" type="email" placeholder="Digite seu e-mail para receber novidades" autocomplete="email" required>
+                <button type="submit">Enviar</button>
+                <p class="msg-form" role="status" aria-live="polite"></p>
+            </form>
 
-<section class="numeros">
-    <div class="numero-item">
-        <h3>01</h3>
-        <p>Lugar pra tudo</p>
-    </div>
-    <div class="numero-item">
-        <h3>∞</h3>
-        <p>Tarefas organizadas</p>
-    </div>
-    <div class="numero-item">
-        <h3>0</h3>
-        <p>Distrações</p>
-    </div>
-</section>
+            <a href="tarefas.html" class="btn-saibamais">Começar agora →</a>
+        </section>
 
-<a href="sobre.html" class="btn-saibamais">Saber mais →</a>
-    
+        <section class="motivo">
+            <div>
+                <h2>Por que o Workroom existe?</h2>
+                <p>A rotina moderna é cheia de abas abertas, notificações e ferramentas espalhadas. O Workroom centraliza tudo em um só lugar para que você possa trabalhar com mais clareza e menos esforço.</p>
+            </div>
+            <ul class="motivo-lista">
+                <li>
+                    <i class="fas fa-list-check"></i>
+                    <div>
+                        <strong>Tarefas sem complicação</strong>
+                        <span>Crie, organize por projeto e acompanhe seu progresso do dia.</span>
+                    </div>
+                </li>
+                <li>
+                    <i class="fas fa-stopwatch"></i>
+                    <div>
+                        <strong>Timer Pomodoro</strong>
+                        <span>Blocos de foco com pausas na medida certa.</span>
+                    </div>
+                </li>
+                <li>
+                    <i class="fas fa-headphones"></i>
+                    <div>
+                        <strong>Trilha sonora para focar</strong>
+                        <span>Lo-fi, rock relaxante e sons ambientes direto no navegador.</span>
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+        <section class="numeros">
+            <div class="numero-item">
+                <h3>01</h3>
+                <p>Lugar pra tudo</p>
+            </div>
+            <div class="numero-item">
+                <h3>∞</h3>
+                <p>Tarefas organizadas</p>
+            </div>
+            <div class="numero-item">
+                <h3>0</h3>
+                <p>Distrações</p>
+            </div>
+        </section>
+
+        <section class="cta-final">
+            <h2>Pronto para trabalhar com mais foco?</h2>
+            <div class="botoes">
+                <a href="tarefas.html" class="btn-saibamais">Abrir minhas tarefas</a>
+                <a href="sobre.html" class="btn-saibamais btn-secundario">Saber mais →</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <span>&copy; <span data-ano>2026</span> Workroom. Feito para quem quer foco.</span>
+        <div class="social-icons">
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+            <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
 </body>
 
 </html>
