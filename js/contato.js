@@ -3,6 +3,22 @@
 (() => {
   const form = document.getElementById("form-contato");
   const msg = document.getElementById("msg-contato");
+  const emailDestino = ((window.WORKROOM_CONFIG || {}).emailContato || "").trim();
+
+  // Mostra o e-mail de contato, se configurado
+  if (emailDestino) {
+    const link = document.getElementById("link-email");
+    link.href = "mailto:" + emailDestino;
+    link.textContent = emailDestino;
+    document.getElementById("info-email").hidden = false;
+  }
+
+  // Pré-seleciona o assunto vindo da URL (ex.: contato.html?assunto=Parcerias)
+  const assuntoUrl = new URLSearchParams(location.search).get("assunto");
+  if (assuntoUrl) {
+    const opcao = [...form.elements.assunto.options].find((o) => o.value === assuntoUrl);
+    if (opcao) form.elements.assunto.value = opcao.value;
+  }
 
   const regras = {
     nome: (v) => (v.length >= 2 ? "" : "Informe seu nome."),
@@ -42,14 +58,24 @@
       return;
     }
 
-    // Sem servidor: guardamos a mensagem localmente e confirmamos ao usuário.
-    // Para receber de verdade, ligue este formulário a um serviço como Formspree ou Netlify Forms.
     const dados = Object.fromEntries(new FormData(form));
-    const enviadas = lerJSON("workroom-mensagens", []);
-    enviadas.push({ ...dados, data: new Date().toISOString() });
-    localStorage.setItem("workroom-mensagens", JSON.stringify(enviadas));
+    const nome = dados.nome.trim();
+    const email = dados.email.trim();
 
-    msg.textContent = `Obrigado, ${dados.nome.trim()}! Recebemos sua mensagem e responderemos em ${dados.email.trim()}.`;
+    if (emailDestino) {
+      // Abre o programa de e-mail do visitante com a mensagem pronta.
+      const assunto = `[Workroom] ${dados.assunto}: ${nome}`;
+      const corpo = `${dados.mensagem.trim()}\n\n—\n${nome}\n${email}`;
+      location.href =
+        `mailto:${emailDestino}?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(corpo)}`;
+      msg.textContent = `Abrimos seu programa de e-mail com a mensagem pronta. Se nada abriu, escreva para ${emailDestino}.`;
+    } else {
+      // Sem e-mail configurado: guarda localmente e confirma ao usuário.
+      const enviadas = lerJSON("workroom-mensagens", []);
+      enviadas.push({ ...dados, data: new Date().toISOString() });
+      localStorage.setItem("workroom-mensagens", JSON.stringify(enviadas));
+      msg.textContent = `Obrigado, ${nome}! Recebemos sua mensagem e responderemos em ${email}.`;
+    }
     msg.className = "msg-form sucesso";
     form.reset();
   });

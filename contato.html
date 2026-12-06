@@ -78,11 +78,11 @@
 
             <aside>
                 <ul class="info-contato">
-                    <li>
+                    <li id="info-email" hidden>
                         <i class="fas fa-envelope" aria-hidden="true"></i>
                         <div>
                             <strong>E-mail</strong>
-                            <span>contato@workroom.com.br</span>
+                            <span><a id="link-email" href="#"></a></span>
                         </div>
                     </li>
                     <li>
@@ -113,7 +113,11 @@
                     </details>
                     <details>
                         <summary>A Workroom é gratuita?</summary>
-                        <p>Sim, e vai continuar sendo.</p>
+                        <p>Sim. Ela se mantém com anúncios discretos e com o apoio de quem usa.</p>
+                    </details>
+                    <details>
+                        <summary>Quero anunciar. Como faço?</summary>
+                        <p>Veja os formatos na página <a href="anuncie.html">Anuncie</a> e mande uma mensagem com o assunto "Parcerias".</p>
                     </details>
                 </div>
             </aside>
@@ -122,6 +126,11 @@
 
     <footer>
         <span>&copy; <span data-ano>2026</span> Workroom. Feito para quem quer foco.</span>
+        <div class="footer-links">
+            <a href="anuncie.html">Anuncie</a>
+            <a href="privacidade.html">Privacidade</a>
+            <a href="#" data-rever-cookies>Cookies</a>
+        </div>
         <div class="social-icons">
             <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
             <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
@@ -131,7 +140,9 @@
         </div>
     </footer>
 
+    <script src="js/config.js"></script>
     <script src="js/main.js"></script>
+    <script src="js/anuncios.js"></script>
     <script src="js/contato.js"></script>
 </body>
 
