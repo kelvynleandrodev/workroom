@@ -6,7 +6,7 @@
 window.WORKROOM_CONFIG = {
   // E-mail que recebe as mensagens do formulário de contato e de anunciantes.
   // Vazio: o formulário só mostra a confirmação na tela.
-  emailContato: "",
+  emailContato: "kelvyn.coprodutor@gmail.com",
 
   // ── Google AdSense ──
   // Depois de aprovado no AdSense, cole aqui o seu ID de editor (ca-pub-...)
